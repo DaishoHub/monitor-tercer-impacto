@@ -1,0 +1,179 @@
+{
+  "editorialDate": "2026-12-02",
+  "generatedAt": null,
+  "blsStatus": "pending",
+  "newsStatus": "pending",
+  "events": [
+    {
+      "date": "2026-12-03",
+      "time": "16:30 ET",
+      "category": "Liquidez",
+      "title": "Balance de la Fed (H.4.1)",
+      "why": "Ventanilla de descuento y swaps de liquidez.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "08:30 ET",
+      "category": "Macroeconomía",
+      "title": "Reporte de empleo de EE. UU.",
+      "why": "Nóminas, desempleo y salarios.",
+      "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "14:00 ET",
+      "category": "Fed",
+      "title": "Decisión de tasas del FOMC",
+      "why": "Comunicado de política monetaria; conferencia a las 14:30 ET.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "Después del cierre",
+      "category": "Resultados",
+      "title": "Broadcom (AVGO) · resultados",
+      "why": "Demanda de chips e infraestructura de IA.",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "08:30 ET",
+      "category": "Macroeconomía",
+      "title": "Inflación CPI de EE. UU.",
+      "why": "Inflación al consumidor y expectativas de tasas.",
+      "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "12:00 ET",
+      "category": "Fed",
+      "title": "Cuentas financieras de EE. UU. (Z.1)",
+      "why": "Deuda y balances de los sectores económicos.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "Hora por confirmar",
+      "category": "Resultados",
+      "title": "Oracle (ORCL) · resultados",
+      "why": "Inversión en nube y centros de datos.",
+      "url": "https://investor.oracle.com/faq/default.aspx?print=1",
+      "status": "tentative",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "08:30 ET",
+      "category": "Macroeconomía",
+      "title": "Inflación PPI de EE. UU.",
+      "why": "Presiones sobre costos de producción.",
+      "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "09:15 ET",
+      "category": "Fed",
+      "title": "Producción industrial (G.17)",
+      "why": "Actividad industrial y utilización de capacidad.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "14:00 ET",
+      "category": "Liquidez",
+      "title": "Encuesta de financiación a operadores (SCOOS)",
+      "why": "Condiciones de financiación en mercados de valores.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "16:30 ET",
+      "category": "Liquidez",
+      "title": "Balance de la Fed (H.4.1)",
+      "why": "Ventanilla de descuento y swaps de liquidez.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "16:30 ET",
+      "category": "Liquidez",
+      "title": "Balance de la Fed (H.4.1)",
+      "why": "Ventanilla de descuento y swaps de liquidez.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:30 ET",
+      "category": "Liquidez",
+      "title": "Balance de la Fed (H.4.1)",
+      "why": "Ventanilla de descuento y swaps de liquidez.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:30 ET",
+      "category": "Liquidez",
+      "title": "Balance de la Fed (H.4.1)",
+      "why": "Ventanilla de descuento y swaps de liquidez.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:30 ET",
+      "category": "Macroeconomía",
+      "title": "PIB y beneficios corporativos",
+      "why": "Tercera estimación del PIB y beneficios del tercer trimestre.",
+      "url": "https://www.bea.gov/news/schedule",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:30 ET",
+      "category": "Macroeconomía",
+      "title": "Ingresos, gasto e inflación PCE",
+      "why": "Precios del consumo y demanda de los hogares.",
+      "url": "https://www.bea.gov/news/schedule",
+      "status": "scheduled",
+      "origin": "editorial"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:00 ET",
+      "category": "Fed",
+      "title": "Minutas del FOMC",
+      "why": "Discusión de la reunión del 8–9 de diciembre.",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "status": "scheduled",
+      "origin": "editorial"
+    }
+  ],
+  "news": []
+}
