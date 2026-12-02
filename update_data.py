@@ -71,13 +71,24 @@ def diagnostic(e):
     if isinstance(e, urllib.error.HTTPError): return f'HTTP {e.code}'
     if isinstance(e, ValueError):
         # Messages from our own parsers only; never log raw responses or headers.
+        if str(e).startswith(('OFR unavailable: ','Treasury unavailable: ')): return str(e)
         if str(e) in {'missing months','insufficient monthly data','BLS request failed','OFR CSV headers not recognized','no OFR observations','no Treasury observations','no H15 observations','BLS no valid observations'}: return str(e)
     return type(e).__name__
 def ofr():
-    for suffix in ('data/files/ofr-fsi.csv','data/fsi.csv'):
-        try: return parse_ofr(get(OFR+suffix))
-        except Exception as e: print(f'::warning::OFR {suffix}: {diagnostic(e)}')
-    raise ValueError('no OFR observations')
+    errors=[]; stale=None
+    for suffix in ('data/fsi.csv','data/files/ofr-fsi.csv'):
+        try:
+            rows=parse_ofr(get(OFR+suffix))
+            if all(r['status']=='ok' for r in rows):
+                print(f'OFR: OK ({suffix})'+(' | recovered: '+', '.join(errors) if errors else ''))
+                return rows
+            if stale is None or rows[0]['date']>stale[0]['date']:stale=rows
+            errors.append(f'{suffix}: stale observations')
+        except Exception as e: errors.append(f'{suffix}: {diagnostic(e)}')
+    if stale is not None:
+        print('OFR: '+', '.join(errors))
+        return stale
+    raise ValueError('OFR unavailable: '+', '.join(errors))
 def parse_treas(raw):
     pts=[]
     for e in ET.fromstring(raw).iter():
@@ -104,16 +115,32 @@ def h15_series(code):
     if not out:raise ValueError('no H15 observations')
     return out
 def treasury():
+    errors=[]; stale=None
     try:
-        pts=[]
-        for month in [(TODAY.replace(day=1)-timedelta(days=1)).strftime('%Y%m'),TODAY.strftime('%Y%m')]:
-            try:pts+=parse_treas(get(TREAS+'?'+urllib.parse.urlencode({'data':'daily_treasury_yield_curve','field_tdr_date_value_month':month})))
-            except Exception as e:print(f'::warning::Treasury {month}: {diagnostic(e)}')
-        if len(pts)<6 or max(p[0] for p in pts)<TODAY-timedelta(days=8):raise ValueError('no Treasury observations')
-        return treasury_rows(pts)
-    except Exception as e:print(f'::warning::Treasury primary: {diagnostic(e)}; trying Fed H15')
-    y=h15_series('H15/H15/RIFLGFCY10_N.B');m=h15_series('H15/H15/RIFLGFCM03_N.B')
-    return treasury_rows([(d,y[d],m[d]) for d in y.keys()&m.keys()])
+        y=h15_series('H15/H15/RIFLGFCY10_N.B');m=h15_series('H15/H15/RIFLGFCM03_N.B')
+        rows=treasury_rows([(d,y[d],m[d]) for d in y.keys()&m.keys()])
+        if all(r['status']=='ok' and r['score'] is not None for r in rows):
+            print('Treasury: OK (Fed H15)')
+            return rows
+        stale=rows; errors.append('Fed H15: stale or incomplete observations')
+    except Exception as e:errors.append(f'Fed H15: {diagnostic(e)}')
+    pts=[]
+    for month in [(TODAY.replace(day=1)-timedelta(days=1)).strftime('%Y%m'),TODAY.strftime('%Y%m')]:
+        try:pts+=parse_treas(get(TREAS+'?'+urllib.parse.urlencode({'data':'daily_treasury_yield_curve','field_tdr_date_value_month':month})))
+        except Exception as e:errors.append(f'Treasury {month}: {diagnostic(e)}')
+    if pts:
+        try:
+            rows=treasury_rows(pts)
+            if all(r['status']=='ok' and r['score'] is not None for r in rows):
+                print('Treasury: OK (Treasury XML) | recovered: '+', '.join(errors))
+                return rows
+            if stale is None or rows[0]['date']>stale[0]['date']:stale=rows
+            errors.append('Treasury XML: stale or incomplete observations')
+        except Exception as e:errors.append(f'Treasury XML: {diagnostic(e)}')
+    if stale is not None:
+        print('Treasury: '+', '.join(errors))
+        return stale
+    raise ValueError('Treasury unavailable: '+', '.join(errors))
 class Rows(HTMLParser):
     def __init__(self):super().__init__();self.rows=[];self.r=None;self.c=None;self.all=[]
     def handle_starttag(self,t,a):
@@ -175,14 +202,19 @@ def bls():return parse_bls(get(BLS))
 def collect():
     rows={k:row(k) for k in SPECS}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures={pool.submit(f):f.__name__ for f in [ofr,treasury,fed,bls]}
+        futures={pool.submit(f):name for name,f in [('ofr',ofr),('treasury',treasury),('fed',fed),('bls',bls)]}
         for f,name in futures.items():
             try:
                 for r in f.result():rows[r['id']]=r
             except Exception as e:print(f'::warning::{name}: {diagnostic(e)}')
-    return list(rows.values())
+    result=list(rows.values())
+    for r in result:
+        if r['status']!='ok' or (r['id']!='unemp' and r['score'] is None):
+            print(f'::warning::Signal {r["id"]}: {r["status"]}; no valid score' if r['id']!='unemp' else f'::warning::Signal {r["id"]}: {r["status"]}')
+    return result
 def main():
     rows=collect(); data={'generatedAt':datetime.now(timezone.utc).isoformat(),'indicators':rows,'demo':False}
     path=ROOT/'site'/'data.json';path.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print(f'Updated {sum(r["status"]=="ok" for r in rows)}/{len(rows)} indicators')
+    print(f'MAGI: {sum(r["status"]=="ok" and r["score"] is not None and r["id"]!="unemp" for r in rows)}/6 scoring signals available')
 if __name__=='__main__':main()
